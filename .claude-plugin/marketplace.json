@@ -40,8 +40,7 @@
         "./skills/web-artifacts-builder",
         "./skills/webapp-testing"
       ]
-    }
-    ,
+    },
     {
       "name": "claude-api",
       "description": "Claude API and SDK documentation skill for building LLM-powered applications",
@@ -49,6 +48,17 @@
       "strict": false,
       "skills": [
         "./skills/claude-api"
+      ]
+    },
+    {
+      "name": "reforma-tributaria-rtc",
+      "description": "Calculadoras oficiais da Reforma Tributária do Consumo (CBS, IBS e IS): regime regular, Simples Nacional e gerador de DANFSe",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/calculadora-rtc-regime-regular",
+        "./skills/calculadora-rtc-simples-nacional",
+        "./skills/calculadora-rtc-gerador-danfse"
       ]
     }
   ]

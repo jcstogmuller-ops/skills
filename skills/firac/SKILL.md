@@ -1,40 +1,43 @@
 ---
 name: firac
-version: 4.0
-short_name: FIRAC
-category: juridico-raciocinio-estruturado
-status: permanente
-priority: alta
 description: >
   Aplica o método FIRAC como protocolo de raciocínio jurídico estruturado para peças,
   pareceres, estratégias processuais e revisão técnica. Opera em duas camadas: (1) bloco
-  FIRAC de primeira página, com até 100 palavras, obrigatório no topo de peças substantivas;
+  FIRAC de primeira página, com até 100 palavras, obrigatório na abertura de peças substantivas;
   (2) FIRAC analítico completo, para estudo do caso, decomposição de questões complexas,
   construção de tese, revisão de sentença, recursos, contestações, iniciais, embargos,
   memoriais e manifestações complexas.
-triggers:
-  - /firac
-  - gera o FIRAC
-  - aplique o FIRAC
-  - aplique o método FIRAC
-  - método FIRAC
-  - análise FIRAC
-  - bloco FIRAC
-  - FIRAC de abertura
-  - resumo de primeira página
-  - resumo do caso
-  - síntese FIRAC
-  - cabeçalho FIRAC
-  - organizar pelo FIRAC
-  - estruturar pelo FIRAC
-  - FIRAC analítico
-  - FIRAC completo
-  - resumo técnico de abertura
-  - parágrafo-tese de abertura
-  - primeira página FIRAC
+metadata:
+  version: 4.0
+  short_name: FIRAC
+  category: juridico-raciocinio-estruturado
+  status: permanente
+  priority: alta
+  triggers:
+    - /firac
+    - gera o FIRAC
+    - aplique o FIRAC
+    - aplique o método FIRAC
+    - método FIRAC
+    - análise FIRAC
+    - bloco FIRAC
+    - FIRAC de abertura
+    - resumo de primeira página
+    - resumo do caso
+    - síntese FIRAC
+    - cabeçalho FIRAC
+    - organizar pelo FIRAC
+    - estruturar pelo FIRAC
+    - FIRAC analítico
+    - FIRAC completo
+    - resumo técnico de abertura
+    - parágrafo-tese de abertura
+    - primeira página FIRAC
 ---
 
 # FIRAC V4 — Protocolo Operacional de Raciocínio Jurídico Estruturado
+
+> Skill subordinada ao Núcleo Jurídico (`nucleo-juridico`, versão 24.11.2026). Em conflito, prevalece o Núcleo. Ajustes de harmonização aplicados em 24.11.2026: posição da síntese na peça (item 3.1), ausência de marcadores de produção na versão protocolável (item 7.3) e fórmulas de lacuna unificadas (item 15).
 
 ## 1. Finalidade
 
@@ -66,7 +69,7 @@ Fato provado → questão jurídica → regra aplicável → aplicação dedutiv
 
 ### 3.1. Camada 1 — FIRAC de primeira página
 
-Usar no topo de qualquer peça jurídica substantiva, **antes do endereçamento ao juízo**.
+Usar em qualquer peça jurídica substantiva, **logo após o endereçamento e a qualificação, antes do capítulo I** (Núcleo Jurídico, item 13).
 
 Características:
 
@@ -127,7 +130,7 @@ Características:
 3. Não inventar súmula, tema, tese, precedente, número de julgado ou ementa.
 4. Não extrapolar documentos, briefing ou dados processuais fornecidos.
 5. Quando faltar dado, indicar a lacuna e prosseguir com a melhor análise possível.
-6. Quando precedente específico for desconhecido, escrever: **“Incerteza quanto à existência de precedente específico.”**
+6. Quando precedente específico for desconhecido, escrever: **“Incerteza quanto à existência de precedente específico.”** Quando norma ou precedente citado não puder ser verificado, escrever: **“Referência a ser conferida em fonte oficial pelo advogado.”**
 7. Quando houver conflito entre conclusão FIRAC e requerimentos finais, prevalece o pedido real da peça.
 8. Usar texto técnico, direto, sem adjetivação, sem retórica vazia e sem dramatização.
 9. Não usar “jurisprudência pacífica”, “entendimento consolidado” ou expressões equivalentes sem fonte segura.
@@ -155,6 +158,10 @@ C: [Desfecho específico: tutela, declaração, condenação, anulação, reform
 ─────────────────────────────────────────────────────────
 [XX palavras]
 ```
+
+### 7.3. Versão protocolável
+
+O formato acima, com título, linhas separadoras e contador de palavras, serve para entrega interna ao advogado. Dentro da peça protocolável, a síntese entra como texto corrido ou em cinco parágrafos curtos, sem linhas decorativas, sem contador de palavras e sem rótulo que denuncie método de produção (Núcleo, itens 2 e 13). O limite de 100 palavras continua valendo e é controlado internamente.
 
 ### 7.1. Regras de contagem
 
@@ -314,11 +321,12 @@ Se o ato formal contiver tese, resistência, pedido controvertido ou risco de in
 
 | Skill/componente | Integração |
 |---|---|
+| `nucleo-juridico` | Protocolo-mestre. Define precedência, linguagem, cronologia, matriz e controle final; o FIRAC opera dentro dele |
+| `advogado-revisor-de-provas` | Conecta fato controvertido, ônus probatório, prova necessária e requerimento de provas |
 | `peticoes-ia-judicial.md` | FIRAC é Fase 1 obrigatória da produção de peça substantiva |
 | `/pecas-persuasivas` | FIRAC é item A1 do Bloco A e pesa no score de assertividade |
 | `/teste-peticao` | Critério C2 verifica tese de abertura, coerência e aderência ao pedido |
 | `Revisor de Recursos` | Identifica fundamento recorrido, vício, norma violada e pedido recursal |
-| `Produção de Provas` | Conecta fato controvertido, ônus probatório e prova necessária |
 | `Auditor Contábil Judicial` | Conecta comando judicial, erro de cálculo e correção pretendida |
 | `FIRAC-01` | Bloco obrigatório de primeira página |
 | `PIFE` | O campo A deve usar prova, inferência, fundamento e efeito |
@@ -406,7 +414,7 @@ A solução mais segura é requerer rescisão por culpa da construtora, devoluç
 
 ## 18. Regra final de entrega
 
-Ao entregar peça jurídica substantiva, incluir o bloco FIRAC no topo.
+Ao entregar peça jurídica substantiva, incluir a síntese FIRAC na posição e no formato do item 7.3.
 
 Ao entregar análise, parecer ou estratégia, usar FIRAC analítico completo.
 

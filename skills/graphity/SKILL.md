@@ -79,14 +79,19 @@ priority: baixa | média | alta | crítica
 
 ## Roteamento jurídico padrão
 
-| Tarefa | Skill/agente inicial | Validação |
+Toda tarefa jurídica parte do `nucleo-juridico`, que indica o módulo de área ou de função a carregar. Graphity entra apenas quando a tarefa exigir mais de três skills ou módulos ao mesmo tempo.
+
+| Tarefa | Skill/módulo inicial | Validação |
 |---|---|---|
-| Analisar autos | analise-completa-de-processos-juridicos-com-ia | firac + analise-de-provas |
-| Criar peça | sistema-de-criacao-de-peticoes-e-recursos | pecas-persuasivas + firac |
-| Revisar recurso | revisor-de-recursos | firac + prequestionamento |
-| Manifestação em provas | analise-de-provas | firac |
+| Analisar autos | nucleo-juridico + módulo da área | firac (analítico) + advogado-revisor-de-provas |
+| Criar peça | nucleo-juridico (item 8) + módulo da área | firac (síntese, item 7.3) + controle final do Núcleo (item 9) |
+| Recurso aos tribunais superiores | nucleo-juridico + `references/funcoes/recursos-tribunais-superiores.md` | firac + `references/funcoes/juiz.md` |
+| Manifestação em provas | advogado-revisor-de-provas | firac |
+| Pesquisa de jurisprudência | nucleo-juridico + `references/funcoes/cacador-de-jurisprudencia.md` | Núcleo, item 6 |
+| Audiência, júri, sustentação | nucleo-juridico + `references/funcoes/audiencias-juri-sustentacao.md` | advogado-revisor-de-provas |
 | Organização de rotina | organizacao-de-processos-juridicos | graphity |
-| Estratégia de caso | sistema-de-analise-estrategica-de-casos | matriz de risco |
+
+Skills descontinuadas em 24.11.2026 por duplicidade com o Núcleo: `analise-completa-de-processos-juridicos-com-ia`, `sistema-de-analise-estrategica-de-casos`, `sistema-de-criacao-de-peticoes-e-recursos` e `analise-de-provas` (incorporada a `advogado-revisor-de-provas`).
 
 ## Saída padrão
 

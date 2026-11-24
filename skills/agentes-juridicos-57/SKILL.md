@@ -17,6 +17,7 @@ Pedido do usuário → área jurídica → fase processual → agente adequado �
 
 ## Regras gerais
 
+0. Esta biblioteca é subordinada ao `nucleo-juridico`. O agente escolhido define o produto; método, limites, linguagem e controle final seguem o Núcleo. Quando o Núcleo tiver módulo de área ou de função equivalente, o módulo prevalece sobre a descrição resumida do agente.
 1. Selecionar o agente mais específico disponível.
 2. Não usar agente genérico quando houver agente especializado.
 3. Aplicar FIRAC quando houver peça substantiva, recurso, parecer ou manifestação com tese.
@@ -91,13 +92,13 @@ Pedido do usuário → área jurídica → fase processual → agente adequado �
 
 | Tarefa | Agente principal | Agentes auxiliares |
 |---|---|---|
-| Analisar processo completo | 26-resumo-processo | 03-andamento-processual, analise-de-provas, firac |
-| Responder intimação | 04-intimacao | 03-andamento-processual, 05-ciencia, sistema-de-criacao-de-peticoes-e-recursos |
+| Analisar processo completo | 26-resumo-processo | 03-andamento-processual, advogado-revisor-de-provas, firac |
+| Responder intimação | 04-intimacao | 03-andamento-processual, 05-ciencia, nucleo-juridico (item 8) |
 | Criar inicial cível | 06-peticao-inicial-civel | 11-jurisprudencia-stj-stf, 13-lei-e-sumula, pecas-persuasivas |
-| Criar contestação | 07-contestacao-civel | analise-de-provas, firac |
+| Criar contestação | 07-contestacao-civel | advogado-revisor-de-provas, firac |
 | Interpor recurso | 08-recurso | 28-apelacao-civel, 29-agravo-instrumento, firac |
 | Pesquisa de tese | 11-jurisprudencia-stj-stf | 12-doutrina, 13-lei-e-sumula, 14-tese-repetitiva |
-| Audiência | 25-agenda-audiencia | analise-de-provas, 26-resumo-processo |
+| Audiência | 25-agenda-audiencia | advogado-revisor-de-provas, 26-resumo-processo, módulo `audiencias-juri-sustentacao` |
 | Execução/cálculo | 54-cumprimento-sentenca | 55-impugnacao-cumprimento-sentenca, 56-calculo-judicial-atualizacao |
 | Família | 34-divorcio-consensual | 35-divorcio-litigioso, 36-acao-alimentos, 38-guarda-compartilhada |
 | Previdenciário | 51-aposentadoria-tempo-contribuicao | 52-bpc-loas, 53-auxilio-doenca-recurso |

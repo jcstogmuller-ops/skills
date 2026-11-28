@@ -1,10 +1,5 @@
 ---
 name: firac
-version: 4.2
-short_name: FIRAC
-category: juridico-raciocinio-estruturado
-status: permanente
-priority: alta
 description: >
   Aplica o método FIRAC como protocolo de raciocínio jurídico estruturado para peças,
   pareceres, estratégias processuais e revisão técnica, adequado às diretrizes do CNJ
@@ -15,20 +10,13 @@ description: >
   /firac cnj. Ativa também em "aplique o FIRAC", "bloco FIRAC", "FIRAC de abertura",
   "FIRAC completo", "estruture pelo FIRAC", "adeque a peça à IA do tribunal" e
   "revise a peça pelas diretrizes do CNJ".
-triggers:
-  - /firac
-  - /firac abertura
-  - /firac completo
-  - /firac cnj
-  - aplique o FIRAC
-  - bloco FIRAC
-  - FIRAC de abertura
-  - parágrafo-tese de abertura
-  - FIRAC completo
-  - FIRAC analítico
-  - estruture pelo FIRAC
-  - adeque a peça à IA do tribunal
-  - revise a peça pelas diretrizes do CNJ
+metadata:
+  version: "4.2"
+  short_name: FIRAC
+  category: juridico-raciocinio-estruturado
+  status: permanente
+  priority: alta
+  triggers: "/firac; /firac abertura; /firac completo; /firac cnj; aplique o FIRAC; bloco FIRAC; FIRAC de abertura; parágrafo-tese de abertura; FIRAC completo; FIRAC analítico; estruture pelo FIRAC; adeque a peça à IA do tribunal; revise a peça pelas diretrizes do CNJ"
 ---
 
 # FIRAC V4 — Protocolo Operacional de Raciocínio Jurídico Estruturado

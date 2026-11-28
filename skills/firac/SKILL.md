@@ -1,6 +1,6 @@
 ---
 name: firac
-version: 4.0
+version: 4.1
 short_name: FIRAC
 category: juridico-raciocinio-estruturado
 status: permanente
@@ -314,12 +314,13 @@ Se o ato formal contiver tese, resistência, pedido controvertido ou risco de in
 
 | Skill/componente | Integração |
 |---|---|
-| `peticoes-ia-judicial.md` | FIRAC é Fase 1 obrigatória da produção de peça substantiva |
-| `/pecas-persuasivas` | FIRAC é item A1 do Bloco A e pesa no score de assertividade |
-| `/teste-peticao` | Critério C2 verifica tese de abertura, coerência e aderência ao pedido |
-| `Revisor de Recursos` | Identifica fundamento recorrido, vício, norma violada e pedido recursal |
-| `Produção de Provas` | Conecta fato controvertido, ônus probatório e prova necessária |
-| `Auditor Contábil Judicial` | Conecta comando judicial, erro de cálculo e correção pretendida |
+| `diretrizes-consolidadas-360` | Fornece a cadeia de fechamento que liga o FIRAC ao pedido protocolável (seção 19) |
+| `titulos-semanticos-conclusivos` | Converte as questões do bloco I em títulos conclusivos do sumário da peça |
+| `auditoria-de-jurisprudencia` | Valida todo precedente do bloco R antes de fixá-lo na peça |
+| `audite-o-documento` | Revisão final pré-protocolo: verifica tese de abertura, coerência e aderência ao pedido |
+| `advogado-revisor-de-recursos` | Identifica fundamento recorrido, vício, norma violada e pedido recursal |
+| `advogado-revisor-de-provas` | Conecta fato controvertido, ônus probatório e prova necessária |
+| `parecer-tecnico-contabil` | Conecta comando judicial, erro de cálculo e correção pretendida |
 | `FIRAC-01` | Bloco obrigatório de primeira página |
 | `PIFE` | O campo A deve usar prova, inferência, fundamento e efeito |
 | `TR-01` | Valida tema, fatos, fundamentos, pedidos, palavras-chave e suficiência |
@@ -411,3 +412,32 @@ Ao entregar peça jurídica substantiva, incluir o bloco FIRAC no topo.
 Ao entregar análise, parecer ou estratégia, usar FIRAC analítico completo.
 
 Ao entregar ambos, primeiro apresentar o FIRAC de primeira página e depois desenvolver a análise.
+
+---
+
+## 19. Integração com as Diretrizes Consolidadas 360
+
+O FIRAC é o raciocínio; a skill `diretrizes-consolidadas-360` fornece a cadeia de fechamento que liga esse raciocínio ao pedido protocolável. Ao concluir o bloco **C**, verifique que cada tese fecha:
+
+```text
+TESE → FATO NECESSÁRIO → PROVA → NORMA → PRECEDENTE OFICIAL/ADERENTE → CONSEQUÊNCIA → PEDIDO
+```
+
+O FIRAC cobre naturalmente F (fato), R (norma e precedente) e A (aplicação e consequência). A cadeia acrescenta a exigência explícita de **prova por fato** e de **pedido convertível em comando judicial**. A conclusão não pode parar no plano da tese sem amarrar prova e pedido.
+
+**Precedentes (bloco R).** Trabalhe pela sequência PARADIGMA → RATIO → ADERÊNCIA → DISTINGUISHING → MODULAÇÃO → QUESTÕES RESIDUAIS e rode `auditoria-de-jurisprudencia` antes de fixar qualquer julgado. Tema afetado não é tese fixada; doutrina não é jurisprudência.
+
+**Vulnerabilidade vira tese (bloco A).** Ao antecipar o contra-argumento, não pare na objeção. Converta-a seguindo: alegação adversa → fragilidade → prova dos autos → norma ou precedente → consequência → resposta ou pedido.
+
+---
+
+## 20. Critério de conclusão
+
+A entrega está pronta quando:
+
+- os cinco blocos foram executados com profundidade proporcional à complexidade do caso;
+- a questão jurídica está formulada como pergunta objetiva;
+- cada tese da aplicação tem premissa maior, premissa menor e inferência explícita;
+- a conclusão contém resposta direta, risco e próximo movimento;
+- havendo tese com grau de certeza baixo, o risco foi sinalizado e há tese alternativa ou subsidiária;
+- nenhum fato, norma ou precedente foi inventado.

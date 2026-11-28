@@ -1,6 +1,6 @@
 ---
 name: graphity
-description: Skill de orquestração estrutural para bibliotecas de skills e agentes. Organiza dependências, gatilhos, hierarquia, sequência de execução, recuperação contextual e governança de múltiplas skills/agentes em tarefas complexas. Ativa em pedidos como "graphity", "grafo de skills", "orquestre as skills", "mapear agentes", "rotear tarefa", "dependências entre skills", "instalar agentes" e "organizar biblioteca de skills".
+description: Skill de orquestração estrutural para bibliotecas de skills e agentes. Organiza dependências, gatilhos, hierarquia, sequência de execução, recuperação contextual e governança de múltiplas skills/agentes em tarefas complexas. Ativa em pedidos como "graphity", "grafo de skills", "orquestre as skills", "dependências entre skills", "auditar biblioteca de skills" e "organizar biblioteca de skills". Pedidos sobre os 57 agentes jurídicos ("roteie para agente", "instale os agentes") pertencem à skill agentes-juridicos-57.
 ---
 
 # Graphity — Orquestração por Grafo de Skills e Agentes
@@ -81,12 +81,13 @@ priority: baixa | média | alta | crítica
 
 | Tarefa | Skill/agente inicial | Validação |
 |---|---|---|
-| Analisar autos | analise-completa-de-processos-juridicos-com-ia | firac + analise-de-provas |
-| Criar peça | sistema-de-criacao-de-peticoes-e-recursos | pecas-persuasivas + firac |
-| Revisar recurso | revisor-de-recursos | firac + prequestionamento |
-| Manifestação em provas | analise-de-provas | firac |
+| Analisar autos | analise-completa-de-processos-juridicos-com-ia | firac + advogado-revisor-de-provas |
+| Estratégia de caso | analise-completa-de-processos-juridicos-com-ia | firac + audite-o-documento |
+| Criar peça | sistema-de-criacao-de-peticoes-e-recursos | titulos-semanticos-conclusivos + firac + audite-o-documento |
+| Revisar recurso | advogado-revisor-de-recursos | firac + cortes-superiores-360 (prequestionamento) |
+| Manifestação em provas | advogado-revisor-de-provas | firac |
 | Organização de rotina | organizacao-de-processos-juridicos | graphity |
-| Estratégia de caso | sistema-de-analise-estrategica-de-casos | matriz de risco |
+| Roteamento entre os 57 agentes | agentes-juridicos-57 | graphity |
 
 ## Saída padrão
 

@@ -20,7 +20,7 @@ Pedido do usuário → área jurídica → fase processual → agente adequado �
 1. Selecionar o agente mais específico disponível.
 2. Não usar agente genérico quando houver agente especializado.
 3. Aplicar FIRAC quando houver peça substantiva, recurso, parecer ou manifestação com tese.
-4. Aplicar análise de provas quando a tarefa envolver documentos, fatos controvertidos, laudo, audiência ou instrução.
+4. Aplicar `advogado-revisor-de-provas` quando a tarefa envolver documentos, fatos controvertidos, laudo, audiência ou instrução.
 5. Não inventar fatos, documentos, jurisprudência, folhas, IDs ou eventos.
 6. Quando faltar informação, sinalizar a lacuna e prosseguir com a melhor estrutura possível.
 7. Em tarefas complexas, usar Graphity para ordenar dependências entre agentes.
@@ -91,13 +91,13 @@ Pedido do usuário → área jurídica → fase processual → agente adequado �
 
 | Tarefa | Agente principal | Agentes auxiliares |
 |---|---|---|
-| Analisar processo completo | 26-resumo-processo | 03-andamento-processual, analise-de-provas, firac |
+| Analisar processo completo | analise-completa-de-processos-juridicos-com-ia | 26-resumo-processo, 03-andamento-processual, advogado-revisor-de-provas, firac |
 | Responder intimação | 04-intimacao | 03-andamento-processual, 05-ciencia, sistema-de-criacao-de-peticoes-e-recursos |
-| Criar inicial cível | 06-peticao-inicial-civel | 11-jurisprudencia-stj-stf, 13-lei-e-sumula, pecas-persuasivas |
-| Criar contestação | 07-contestacao-civel | analise-de-provas, firac |
+| Criar inicial cível | 06-peticao-inicial-civel | 11-jurisprudencia-stj-stf, 13-lei-e-sumula, titulos-semanticos-conclusivos, firac |
+| Criar contestação | 07-contestacao-civel | advogado-revisor-de-provas, firac |
 | Interpor recurso | 08-recurso | 28-apelacao-civel, 29-agravo-instrumento, firac |
 | Pesquisa de tese | 11-jurisprudencia-stj-stf | 12-doutrina, 13-lei-e-sumula, 14-tese-repetitiva |
-| Audiência | 25-agenda-audiencia | analise-de-provas, 26-resumo-processo |
+| Audiência | 25-agenda-audiencia | advogado-revisor-de-provas, 26-resumo-processo |
 | Execução/cálculo | 54-cumprimento-sentenca | 55-impugnacao-cumprimento-sentenca, 56-calculo-judicial-atualizacao |
 | Família | 34-divorcio-consensual | 35-divorcio-litigioso, 36-acao-alimentos, 38-guarda-compartilhada |
 | Previdenciário | 51-aposentadoria-tempo-contribuicao | 52-bpc-loas, 53-auxilio-doenca-recurso |
@@ -118,19 +118,7 @@ Sempre informar:
 
 ## Integração com Graphity
 
-Em casos com mais de três agentes, aplicar Graphity para montar o grafo de execução:
-
-```yaml
-workflow:
-  objective: [objetivo]
-  nodes:
-    - id: [agente]
-      role: [função]
-  edges:
-    - from: [agente-a]
-      to: [agente-b]
-      relation: produces_input_for
-```
+Em casos com mais de três agentes, aplicar Graphity para montar o grafo de execução, usando o manifesto mínimo definido naquela skill.
 
 ## Regra final
 

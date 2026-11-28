@@ -2,7 +2,8 @@
 name: superiores-360
 description: "Protocolo Superiores-360 (versão 28.11.2026) para auditar e preparar embargos de declaração com fim de prequestionamento, recurso especial, recurso extraordinário, AREsp, ARE, agravo interno e recursos de competência superior, já no regime da relevância da questão federal (EC 125/2022, Lei 15.484/2026 e Emenda Regimental 55/2026 do STJ). Executa dez etapas com gate final APTO, APTO COM RESSALVAS ou NÃO APTO. Ative em 'revisar admissibilidade', 'elaborar REsp', 'elaborar RE', 'recorrer ao STJ', 'recorrer ao STF', 'auditar recurso', 'relevância do REsp', 'repercussão geral', 'prequestionamento', 'decisão de inadmissão' e nos comandos SUPERIORES-360, ADMISSIBILIDADE-RESP-360, RELEVANCIA-RESP-2026, RE-REPERCUSSAO-360, ED-PREQUESTIONAMENTO-360, AGRAVOS-SUPERIORES-360, AUDITORIA-RECURSAL-EM-6-ETAPAS, MAPA-RECURSAL-DECISAO-360, RAJ-01 e QC-JURIDICO-360."
 metadata:
-  version: "2026-11-28"
+  version: "2026-11-28.2"
+  language: "pt-BR"
   category: juridico-recursos-superiores
 ---
 
@@ -13,6 +14,8 @@ metadata:
 Protocolo de trabalho para auditar e preparar embargos de declaração, recurso especial (REsp), recurso extraordinário (RE), agravo em recurso especial (AREsp), agravo em recurso extraordinário (ARE), agravo interno e recursos de competência superior. É componente de revisão técnica e não substitui a decisão profissional do advogado.
 
 Prevalecem, nesta ordem: a instrução concreta do advogado, a legislação temporalmente aplicável, as peças e decisões efetivamente examinadas e a fonte normativa oficial. Não crie fatos, documentos, eventos, páginas, jurisprudência ou datas. Não presuma que todo caso comporta REsp ou RE.
+
+Esta skill orienta a análise e produz minutas. Não protocola, não instala outras skills e não altera configurações da conta. Não presuma acesso a processos, anexos ou projetos que não foram fornecidos. Mantenha a peça de protocolo separada de notas internas, pontuações, alertas e pareceres de credibilidade.
 
 ## Comandos
 
@@ -30,6 +33,15 @@ O comando de barra desta skill é `/superiores-360`. Os demais nomes abaixo func
 | `MAPA-RECURSAL-DECISAO-360` | Etapa 2 |
 | `RAJ-01` | Etapas 4 e 6, com fontes oficiais e precedentes verificados |
 | `QC-JURIDICO-360` | Etapas 8 e 9 e gate final |
+| `superiores resp` | Etapas 1 a 6 e minuta de REsp |
+| `superiores re` | Etapas 1 a 5 (RE) e minuta de RE |
+| `superiores agravo` | Etapa 7 e peça cabível |
+| `superiores ed` | Etapa 3, com teste de necessidade real dos embargos |
+| `superiores precedentes` | Etapa 6 e auditoria de precedentes vinculantes |
+| `superiores penal` | Protocolo integral com as regras do processo penal (ver Etapa 1, item 1, e a seção "Processo penal") |
+| `superiores auditar` | Etapa 8, gate e auditoria final |
+
+O FIRAC, a revisão de provas e a exportação têm skills próprias (`firac`, `advogado-revisor-de-provas`, `exportar-skill`). Esta skill as aciona, mas não repete seus comandos, para não haver dois comandos com o mesmo nome.
 
 ## Alerta normativo 2026: relevância da questão federal no REsp
 
@@ -41,7 +53,9 @@ Regras de execução:
 2. Desatendida a forma do tópico específico, o recurso é inadmitido (art. 1.035-A do CPC).
 3. Nas hipóteses de relevância presumida do art. 105, § 3º, da Constituição, demonstre em tópico próprio a hipótese e sua aderência ao caso.
 4. Não confunda relevância da questão federal com repercussão geral da questão constitucional.
-5. Verifique jurisprudência superveniente do STJ sobre o novo regime antes de cada protocolo.
+5. Verifique as regras de transição, inclusive eventuais hipóteses em que processos antigos sejam submetidos ao novo sistema, e confira o dispositivo exato no texto oficial antes de citá-lo.
+6. Não transporte o filtro de relevância para recursos que não sejam REsp. Verifique o regime próprio de cada via.
+7. Verifique jurisprudência superveniente do STJ sobre o novo regime antes de cada protocolo.
 
 **Quórum.** O STJ só pode deixar de conhecer do REsp por ausência de relevância pela manifestação de 2/3 dos membros do órgão competente (art. 105, § 2º, da Constituição). A decisão que nega a relevância é irrecorrível (art. 1.035-A do CPC). Isso não dispensa verificar se o ato é efetivamente essa decisão e se existem vias legalmente excepcionadas para outros vícios. Confira no texto oficial da Lei 15.484/2026 o parágrafo do art. 1.035-A que trata de cada ponto antes de citá-lo, porque os comentários publicados divergem na numeração.
 
@@ -139,6 +153,10 @@ Classifique cada tese como VIÁVEL, VIÁVEL COM RESTRIÇÕES ou INVIÁVEL, com m
 - Não peça reexame de provas vedado.
 - Confira assinatura, OAB, anexos, texto pesquisável, integridade e legibilidade do arquivo, dados pessoais e metadados. Limpar metadados não substitui os deveres de integridade, sigilo e identificação profissional.
 
+## Processo penal
+
+Em matéria penal, aplique o CPP, a Constituição e a jurisprudência criminal própria. O art. 373 do CPC não substitui a distribuição do ônus da prova no processo penal, regida pela presunção de inocência. Verifique prazos, recursos cabíveis e hipóteses de habeas corpus de ofício segundo o regime penal, sem analogia automática ao CPC.
+
 ## Controle CNJ e IA
 
 As Resoluções CNJ 615/2025 e 674/2026, esta última alterando o art. 15 da primeira, regem a governança e o uso de IA **pelo Poder Judiciário**. Elas não criam pressuposto de admissibilidade do REsp ou do RE e não obrigam o FIRAC antes do endereçamento.
@@ -157,13 +175,14 @@ Pontuação interna do Gabinete abaixo de 49/70, ou qualquer falha crítica, imp
 
 ## Saídas obrigatórias
 
-1. Diagnóstico inicial e linha do tempo.
-2. Matriz de capítulos, teses, dispositivos, prequestionamento e fundamentos autônomos.
-3. Quadro de impedimentos e riscos, com grau de confiança.
-4. Conferência das datas, da modalidade de recurso e do regime temporal.
-5. Quadro de precedentes verificados em fontes oficiais.
-6. Minuta conforme o comando concreto, se o recurso for viável.
-7. Auditoria final separada da peça de protocolo, com pendências e resultado do gate.
+1. Síntese FIRAC de até 100 palavras, quando apropriada.
+2. Diagnóstico inicial e linha do tempo.
+3. Matriz de capítulos, teses, dispositivos, prequestionamento e fundamentos autônomos.
+4. Quadro de impedimentos e riscos, com grau de confiança.
+5. Conferência das datas, da modalidade de recurso e do regime temporal.
+6. Quadro de precedentes verificados em fontes oficiais.
+7. Minuta conforme o comando concreto, se o recurso for viável.
+8. Auditoria final separada da peça de protocolo, com pendências e resultado do gate.
 
 ## Integração com outras skills
 
@@ -174,8 +193,14 @@ Pontuação interna do Gabinete abaixo de 49/70, ou qualquer falha crítica, imp
 | `cortes-superiores-360` e `advogado-revisor-de-recursos` | Revisão complementar. Em conflito, prevalece o regime normativo deste protocolo, por ser o mais recente |
 | `RECURSO-TRIBUTARIO-360`, `PRECEDENTE-VINCULANTE-360`, `FONAVICE-FILTRO-RECURSAL-EXCEPCIONAL-360` | Aplicar as especificidades quando disponíveis, verificando a natureza e a autoridade dos enunciados, sem lhes atribuir efeito vinculante |
 
+## Checklists
+
+- `checklists/auditoria-recursal.md`: formulário de admissibilidade, parecer adversarial e decisão de protocolo, preenchido por caso.
+- `checklists/validacao-e-migracao.md`: teste do pacote e roteiro de migração controlada, com cinco cenários de teste (REsp posterior a 03.09.2026, REsp anterior, RE, agravo contra inadmissão mista e recurso penal).
+
 ## Fontes oficiais prioritárias
 
+- EC 125/2022: https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc125.htm
 - Lei 15.484/2026: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15484.htm e https://www2.camara.leg.br/legin/fed/lei/2026/lei-15484-4-agosto-2026-799698-publicacaooriginal-180680-pl.html
 - STJ, Emenda Regimental 55/2026: https://www.stj.jus.br/sites/portalp/paginas/comunicacao/noticias/2026/24082026-tribunal-publica-regras-para-exame-da-relevancia--novo-regime-comeca-a-valer-no-proximo-dia-3.aspx
 - STJ, o que muda com o novo regime: https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/30082026-Relevancia-da-questao-federal-o-que-muda-na-atuacao-do-STJ-com-o-novo-sistema.aspx

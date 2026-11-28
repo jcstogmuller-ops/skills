@@ -482,6 +482,8 @@ Em REsp, RE, AREsp, ARE e agravo interno, aplicar também a skill `superiores-36
 
 ### 21.3. Saída do `/firac cnj`
 
+O `/firac cnj` revisa clareza, rastreabilidade e revisão humana como boas práticas. Não é selo oficial nem certifica aprovação pelo CNJ, e não deve ser apresentado assim ao cliente ou ao juízo.
+
 Entregar, nesta ordem:
 
 1. **Quadro de conformidade**: uma linha por comando L1 a L10, com status (cumpre, cumpre parcialmente, não cumpre), trecho da peça que motivou a avaliação e correção proposta.

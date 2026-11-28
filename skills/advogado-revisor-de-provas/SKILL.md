@@ -40,6 +40,8 @@ Para cada fato classificado como controvertido, registre em uma linha qual ponto
 
 Para cada fato controvertido da Etapa 1, defina sobre quem recai o ônus de prová-lo, com base no Art. 373 do CPC: ao autor cabe a prova do fato constitutivo do seu direito; ao réu, a prova de fato impeditivo, modificativo ou extintivo do direito do autor.
 
+Em processo penal, não aplique o art. 373 do CPC: o ônus segue o CPP e a presunção de inocência.
+
 Verifique ainda se o caso comporta distribuição dinâmica do ônus (Art. 373, §1º), quando a prova for impossível ou excessivamente difícil para a parte que ordinariamente a teria, ou mais fácil de produzir para a parte contrária, e se há inversão prevista em lei especial, como no Código de Defesa do Consumidor. Quando houver hipótese de distribuição dinâmica ou inversão, sinalize o fundamento, porque isso pode transferir para o adversário o peso de provar o que hoje pesaria sobre o cliente.
 
 | Fato controvertido | Quem tem o ônus | Fundamento (constitutivo / impeditivo / modificativo / extintivo) | Cabe distribuição dinâmica ou inversão? |

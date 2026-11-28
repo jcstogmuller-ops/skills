@@ -96,6 +96,7 @@ Pedido do usuário → área jurídica → fase processual → agente adequado �
 | Criar inicial cível | 06-peticao-inicial-civel | 11-jurisprudencia-stj-stf, 13-lei-e-sumula, titulos-semanticos-conclusivos, firac |
 | Criar contestação | 07-contestacao-civel | advogado-revisor-de-provas, firac |
 | Interpor recurso | 08-recurso | 28-apelacao-civel, 29-agravo-instrumento, firac |
+| Recurso às Cortes Superiores | superiores-360 | 11-jurisprudencia-stj-stf, 14-tese-repetitiva, firac |
 | Pesquisa de tese | 11-jurisprudencia-stj-stf | 12-doutrina, 13-lei-e-sumula, 14-tese-repetitiva |
 | Audiência | 25-agenda-audiencia | advogado-revisor-de-provas, 26-resumo-processo |
 | Execução/cálculo | 54-cumprimento-sentenca | 55-impugnacao-cumprimento-sentenca, 56-calculo-judicial-atualizacao |

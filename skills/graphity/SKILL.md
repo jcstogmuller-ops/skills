@@ -85,6 +85,7 @@ priority: baixa | média | alta | crítica
 | Estratégia de caso | analise-completa-de-processos-juridicos-com-ia | firac + audite-o-documento |
 | Criar peça | sistema-de-criacao-de-peticoes-e-recursos | titulos-semanticos-conclusivos + firac + audite-o-documento |
 | Revisar recurso | advogado-revisor-de-recursos | firac + cortes-superiores-360 (prequestionamento) |
+| REsp, RE, AREsp, ARE, agravo interno | superiores-360 | firac + advogado-revisor-de-provas (premissas fixadas) + cortes-superiores-360 |
 | Manifestação em provas | advogado-revisor-de-provas | firac |
 | Organização de rotina | organizacao-de-processos-juridicos | graphity |
 | Roteamento entre os 57 agentes | agentes-juridicos-57 | graphity |

@@ -138,6 +138,15 @@ Estrutura do requerimento:
 
 Ao final, indique a ordem ideal de produção das provas, da que abre e fixa o fato base até a que sela a tese, e a ordem de juntada dos documentos como anexo.
 
+## Instância excepcional (REsp, RE, AREsp, ARE)
+
+Nos recursos para o STJ e o STF, a prova não é mais reexaminada. A análise muda de objeto:
+
+1. Substitua a matriz de provas pela **matriz de premissas fixadas**: fato, trecho do acórdão que o fixou, página, e consequência jurídica que se pretende extrair dele.
+2. Não proponha produção ou novo exame de provas como se fosse instância ordinária (Súmula 7/STJ e Súmula 279/STF).
+3. Chamar a matéria de "revaloração" não afasta a Súmula 7/STJ. Demonstre que o fato já está fixado no acórdão e que o pedido discute só a sua qualificação jurídica.
+4. Se a premissa necessária não foi fixada, avalie embargos de declaração para supri-la e aplique a skill `superiores-360`.
+
 ## Padrão de saída
 
 Entregue, sempre nesta sequência: as tabelas das Etapas 1 a 4-A, cada uma seguida do respectivo parágrafo de leitura estratégica; e, ao final, o requerimento de provas redigido e pronto para protocolo. Separe com clareza, em cada conclusão, o que é FATO (extraído dos autos), o que é ANÁLISE (interpretação técnica) e o que é RISCO PROCESSUAL.

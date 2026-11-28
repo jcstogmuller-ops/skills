@@ -5,13 +5,13 @@ description: >
   pareceres, estratégias processuais e revisão técnica, adequado às diretrizes do CNJ
   (Resolução 615/2025, Recomendação 144/2023 e Tabelas Processuais Unificadas) e à leitura
   das peças por ferramentas de IA dos tribunais. Opera em duas camadas: (1) bloco FIRAC de
-  primeira página, com até 100 palavras, obrigatório no topo de peças substantivas;
+  primeira página, com até 100 palavras, logo após o endereçamento em peças substantivas;
   (2) FIRAC analítico completo. Comandos: /firac, /firac abertura, /firac completo,
   /firac cnj. Ativa também em "aplique o FIRAC", "bloco FIRAC", "FIRAC de abertura",
   "FIRAC completo", "estruture pelo FIRAC", "adeque a peça à IA do tribunal" e
   "revise a peça pelas diretrizes do CNJ".
 metadata:
-  version: "4.2"
+  version: "4.3"
   short_name: FIRAC
   category: juridico-raciocinio-estruturado
   status: permanente
@@ -65,7 +65,12 @@ Fato provado → questão jurídica → regra aplicável → aplicação dedutiv
 
 ### 3.1. Camada 1 — FIRAC de primeira página
 
-Usar no topo de qualquer peça jurídica substantiva, **antes do endereçamento ao juízo**.
+Posição do bloco:
+
+- **Análise interna, parecer e estudo de caso:** o bloco abre o documento.
+- **Peça externa dirigida ao juízo:** o endereçamento, a qualificação das partes e os demais requisitos processuais ficam na posição formal adequada. O bloco vem logo depois deles, como resumo-tese da peça.
+
+Nenhuma resolução do CNJ obriga o FIRAC antes do endereçamento. As Resoluções CNJ 615/2025 e 674/2026 regem o uso de IA pelo Poder Judiciário e não criam requisito para as peças das partes.
 
 Características:
 
@@ -98,11 +103,11 @@ Características:
 
 | Situação | Camada aplicada |
 |---|---|
-| Criação de peça processual substantiva | Camada 1 no topo + Camada 2 como base interna, se necessário |
+| Criação de peça processual substantiva | Camada 1 logo após endereçamento e qualificação + Camada 2 como base interna, se necessário |
 | Usuário pede apenas “resumo”, “cabeçalho”, “primeira página” | Camada 1 |
 | Usuário pede “análise”, “parecer”, “estratégia”, “estudo do caso” | Camada 2 |
 | Usuário pede recurso, contestação, inicial, embargos ou memoriais | Camada 1 na peça + Camada 2 para construir a tese |
-| Peça existente sem FIRAC | Inserir Camada 1 no topo sem alterar o restante |
+| Peça existente sem FIRAC | Inserir Camada 1 logo após endereçamento e qualificação, sem alterar o restante |
 | Peça formal isenta | Não aplicar FIRAC, salvo pedido expresso do usuário |
 
 ---
@@ -319,6 +324,7 @@ Se o ato formal contiver tese, resistência, pedido controvertido ou risco de in
 | `titulos-semanticos-conclusivos` | Converte as questões do bloco I em títulos conclusivos do sumário da peça |
 | `auditoria-de-jurisprudencia` | Valida todo precedente do bloco R antes de fixá-lo na peça |
 | `audite-o-documento` | Revisão final pré-protocolo: verifica tese de abertura, coerência e aderência ao pedido |
+| `superiores-360` | Protocolo de REsp, RE, AREsp, ARE e agravo interno; usa o FIRAC na análise interna e como resumo-tese após o endereçamento |
 | `advogado-revisor-de-recursos` | Identifica fundamento recorrido, vício, norma violada e pedido recursal |
 | `advogado-revisor-de-provas` | Conecta fato controvertido, ônus probatório e prova necessária |
 | `parecer-tecnico-contabil` | Conecta comando judicial, erro de cálculo e correção pretendida |
@@ -408,7 +414,7 @@ A solução mais segura é requerer rescisão por culpa da construtora, devoluç
 
 ## 18. Regra final de entrega
 
-Ao entregar peça jurídica substantiva, incluir o bloco FIRAC no topo.
+Ao entregar peça jurídica substantiva, incluir o bloco FIRAC logo após o endereçamento e a qualificação.
 
 Ao entregar análise, parecer ou estratégia, usar FIRAC analítico completo.
 
@@ -445,34 +451,34 @@ A entrega está pronta quando:
 
 ---
 
-## 21. Diretrizes do CNJ e comandos de leitura por IA dos tribunais
+## 21. Diretrizes do CNJ e boas práticas de leitura
 
-### 21.1. Base normativa e o que se sabe das ferramentas
+### 21.1. Alcance das normas
 
-| Fonte | Conteúdo verificado | Efeito na redação |
+| Fonte | O que efetivamente regula | Uso nesta skill |
 |---|---|---|
-| Resolução CNJ nº 615/2025, que revogou a Resolução nº 332/2020 | Diretrizes para desenvolvimento, uso e governança de IA no Judiciário; supervisão humana contínua; vedação de decisão totalmente automatizada | A IA do tribunal prepara resumo, relatório e triagem para um servidor ou magistrado. A primeira página precisa sobreviver a esse resumo sem perder tese, fundamento e pedido |
-| Recomendação CNJ nº 144/2023 e Pacto Nacional do Judiciário pela Linguagem Simples (2023) | Recomenda linguagem simples nas comunicações e atos do Judiciário | Frase curta, ordem direta, termo técnico só quando indispensável. É o padrão que o leitor do tribunal espera e o que as ferramentas resumem com menos distorção |
-| Resolução CNJ nº 46/2007 (Tabelas Processuais Unificadas) | Processos novos são cadastrados por classe e assunto da TPU antes da distribuição | A questão do campo I e os títulos devem usar o vocabulário do assunto cadastrado, que orienta triagem e agrupamento |
-| STF: Victor, MARIA | Victor faz triagem de recursos extraordinários por temas de repercussão geral. A MARIA gera relatórios e questionários de apoio, inclusive para reclamações, petições iniciais, agravos regimentais, embargos de declaração e RE/ARE | O tema de repercussão geral precisa aparecer pelo número oficial. A questão jurídica precisa estar formulada de modo que um questionário a localize sem esforço |
-| STJ: Sócrates (sistema Athos), STJ Logos | Triagem de processos, agrupamento de matérias e busca de precedentes; IA generativa consultando a base interna do STJ | Precedente e tema repetitivo identificados por número completo; terminologia constante para não fragmentar o agrupamento |
+| Resolução CNJ nº 615/2025, que revogou a Resolução nº 332/2020, com a alteração do art. 15 feita pela Resolução CNJ nº 674/2026 | Desenvolvimento, uso e governança de IA **pelo Poder Judiciário**: supervisão humana, rastreabilidade, não discriminação, segurança e proteção de dados | Não cria pressuposto de admissibilidade nem requisito formal para a peça da parte. Seus princípios são adotados como boas práticas |
+| Recomendação CNJ nº 144/2023 e Pacto Nacional do Judiciário pela Linguagem Simples (2023) | Recomenda linguagem simples nas comunicações e atos do Judiciário | Padrão de redação (comando L9) |
+| Resolução CNJ nº 46/2007 (Tabelas Processuais Unificadas) | Cadastro dos processos novos por classe e assunto antes da distribuição | Coerência entre o assunto cadastrado, a questão do campo I e os títulos (comando L2) |
 
-Limite desta seção: os tribunais não divulgam o funcionamento interno das ferramentas. Os comandos abaixo derivam do que é público, da padronização do CNJ e do comportamento de qualquer sistema que lê, resume e classifica texto. Não afirme ao cliente ou ao juízo que determinada redação garante resultado em ferramenta específica.
+Os tribunais divulgam a existência de ferramentas de apoio, como o Victor e a MARIA no STF e o Sócrates e o STJ Logos no STJ, mas não o seu funcionamento interno. Esta skill **não supõe** como esses sistemas leem ou classificam peças. Os comandos abaixo são boas práticas de clareza, que servem ao juiz, ao assessor e a qualquer ferramenta de apoio. Não afirme ao cliente ou ao juízo que determinada redação produz resultado em ferramenta específica.
 
 ### 21.2. Comandos de leitura
 
 | Nº | Comando | Regra de execução |
 |---|---|---|
-| L1 | Tese na primeira página | Camada 1 no topo. Se a ferramenta ler só a primeira página, o leitor deve saber o que se pede, por qual fundamento e com qual prova |
+| L1 | Tese no início da peça | Camada 1 logo após endereçamento e qualificação. Quem ler só a primeira página deve saber o que se pede, por qual fundamento e com qual prova |
 | L2 | Identificação padronizada | Número do processo na numeração única do CNJ, classe e assunto conforme a TPU, juízo e partes por extenso. Código da TPU só se confirmado no SGT; na dúvida, indicar o assunto por extenso e sinalizar a lacuna |
-| L3 | Precedente com identificação completa | Tribunal, classe, número, relator, órgão julgador e data. Tema de repercussão geral ou repetitivo pelo número oficial ("Tema nº [número] do STJ"), com a tese fixada transcrita entre aspas. Precedente não verificado não entra (seção 6) |
-| L4 | Vocabulário constante | Um instituto, um nome, do início ao fim. Não alternar sinônimos ("rescisão", "resolução", "resilição") para o mesmo fenômeno, porque isso fragmenta resumo e agrupamento |
+| L3 | Precedente com identificação completa | Tribunal, classe, número, relator, órgão julgador, data de julgamento e de publicação. Tema de repercussão geral ou repetitivo pelo número oficial ("Tema nº [número] do STJ"), com a tese fixada transcrita entre aspas. Precedente não verificado não entra (seção 6) |
+| L4 | Vocabulário constante | Um instituto, um nome, do início ao fim. Não alternar sinônimos ("rescisão", "resolução", "resilição") para o mesmo fenômeno |
 | L5 | Títulos conclusivos | Títulos que afirmam a tese, não rótulos ("Dos Fatos"). Aplicar a skill `titulos-semanticos-conclusivos` |
 | L6 | Pedidos numerados e autônomos | Cada pedido em item próprio, convertível em comando judicial, coincidindo com o campo C |
 | L7 | Fato ancorado na prova | Todo fato relevante com ID, evento ou folha. Sem identificação segura, usar a fórmula da seção 15 |
-| L8 | Texto legível por máquina | PDF com texto selecionável, sem página digitalizada como imagem para o corpo da peça, sem texto dentro de figura, sem caixas de texto sobrepostas. Tabelas simples, com cabeçalho. Confirmar limite de tamanho e formato nas normas do tribunal de destino |
-| L9 | Linguagem simples | Frases de até três linhas, uma ideia por parágrafo, ordem direta (sujeito, verbo, complemento), voz ativa, sem latim ou arcaísmo dispensável. Termo técnico necessário é mantido e, quando pouco usual, explicado em poucas palavras |
-| L10 | Integridade e boa-fé | Proibido inserir texto oculto, fonte branca, metadado ou instrução dirigida à ferramenta do tribunal para influenciar resumo ou classificação. Viola a boa-fé processual (art. 5º do CPC) e expõe a parte às sanções dos arts. 80 e 81 do CPC. Toda frase deve ser escrita para o juiz |
+| L8 | Arquivo íntegro e pesquisável | PDF com texto selecionável, sem corpo da peça digitalizado como imagem, sem texto dentro de figura. Conferir assinatura, OAB, anexos, legibilidade, dados pessoais e metadados. Limpar metadados não substitui os deveres de integridade, sigilo e identificação profissional. Confirmar limite de tamanho e formato nas normas do tribunal de destino |
+| L9 | Linguagem simples | Frases de até três linhas, uma ideia por parágrafo, ordem direta, voz ativa, sem latim ou arcaísmo dispensável. Termo técnico necessário é mantido e, quando pouco usual, explicado em poucas palavras |
+| L10 | Integridade e boa-fé | Proibido inserir texto oculto, fonte branca, palavras-chave ocultas, metadado ou instrução dirigida a classificadores judiciais. Viola a boa-fé processual (art. 5º do CPC) e expõe a parte às sanções dos arts. 80 e 81 do CPC. Toda frase deve ser escrita para o juiz. Segredo de justiça e minimização de dados exigem cuidado reforçado |
+
+Em REsp, RE, AREsp, ARE e agravo interno, aplicar também a skill `superiores-360`, que define a estrutura da peça nas instâncias superiores.
 
 ### 21.3. Saída do `/firac cnj`
 

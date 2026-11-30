@@ -1,6 +1,6 @@
 ---
 name: analise-de-provas
-description: Skill jurídica para análise estratégica de provas, matriz probatória, ônus da prova, suficiência documental, riscos de indeferimento e pedidos de produção probatória. Ativa em pedidos como "analise as provas", "produção de provas", "matriz probatória", "ônus da prova", "prova documental", "prova pericial", "prova testemunhal" e "manifestação em provas".
+description: Skill jurídica para análise estratégica de provas, matriz probatória, ônus da prova, suficiência documental, riscos de indeferimento e pedidos de produção probatória, com módulo penal de 10 comandos (resumo de autos volumosos, cadeia de custódia, reconhecimento de pessoas, abordagem e entrada em domicílio, prova digital, comparação de depoimentos, laudo pericial, lei penal no tempo, auditoria de citações e extração de tese de acórdão). Ativa em pedidos como "analise as provas", "produção de provas", "matriz probatória", "ônus da prova", "prova pericial", "prova testemunhal", "manifestação em provas", "cadeia de custódia", "reconhecimento fotográfico", "entrada em domicílio", "prova digital", "revise as citações da peça" ou comando "penal:NN-...".
 ---
 
 # Análise de Provas — Protocolo Jurídico Operacional
@@ -136,6 +136,25 @@ Entregar:
 6. riscos de indeferimento;
 7. minuta objetiva do pedido de provas;
 8. rol de documentos ou provas que instruem a manifestação.
+
+## Processo penal: regra própria de ônus e módulo de comandos
+
+No processo penal não se aplica a distribuição do art. 373 do CPC. A prova da imputação cabe à acusação (art. 156 do CPP), a dúvida favorece o réu (art. 386, VII, do CPP) e a condenação não pode se apoiar só em elementos do inquérito (art. 155 do CPP). A defesa não tem ônus de provar a inocência: a matriz probatória penal registra o que a acusação precisa provar, a fragilidade de cada prova e a prova que a defesa produz para gerar dúvida razoável ou demonstrar tese própria.
+
+Para análise probatória penal, use `references/penal-provas-pesquisa-citacoes.md` (comandos `penal:70` a `penal:79`) e as fontes de `references/penal-fontes-de-partida.md`:
+
+| Situação | Comando |
+|---|---|
+| Autos volumosos em PDF | `penal:70-resumo-inquerito-processo-volumoso` |
+| Droga, arma, celular ou vestígio apreendido | `penal:71-auditor-cadeia-custodia` |
+| Autoria baseada em reconhecimento | `penal:72-analise-reconhecimento-pessoas` |
+| Prova nascida de abordagem ou entrada em casa | `penal:73-legalidade-abordagem-entrada-domicilio` |
+| Conversas, extração de celular, interceptação | `penal:74-analise-prova-digital` |
+| Depoimentos na delegacia e em juízo | `penal:75-comparador-depoimentos` |
+| Laudo pericial | `penal:76-leitor-laudo-pericial` |
+| Mudança de lei entre o fato e hoje | `penal:77-lei-penal-tempo-fato` |
+| Revisão final de qualquer peça | `penal:78-auditor-citacoes-revisor-final` |
+| Julgado colado pelo usuário | `penal:79-extrator-tese-acordao` |
 
 ## Integração
 

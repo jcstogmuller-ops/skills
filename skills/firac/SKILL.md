@@ -262,6 +262,11 @@ A decomposição pode ser silenciosa no bloco de primeira página. Deve aparecer
 | Auditoria contábil judicial | Comando judicial e cálculo apresentado | Erro metodológico, matemático ou de indexação | Parâmetro da decisão e regra de atualização | Demonstração do desvio numérico | Correção, homologação alternativa ou perícia |
 | Execução/cumprimento | Título, obrigação e inadimplemento | Exigibilidade, excesso, nulidade ou satisfação | Título judicial/extrajudicial + regra executiva | Confronto entre título, cálculo e atos constritivos | Prosseguimento, desbloqueio, impugnação ou extinção |
 | Penal | Fato imputado e prova central | Tipicidade, autoria, materialidade, nulidade ou medida cautelar | CPP/CP/CF e precedente seguro | Confronto entre prova, tipo penal e garantia processual | Absolvição, nulidade, revogação, relaxamento ou desclassificação |
+| Habeas corpus | Ato coator, data e situação de liberdade | Coação ilegal demonstrável de plano | Art. 5º, LXVIII, da CF, art. 648 do CPP e competência | Prova pré-constituída contra o fundamento do ato coator | Liminar e concessão da ordem, com pedidos subsidiários |
+| Prisão e cautelares | Data da prisão, decisão e condições pessoais | Ausência de requisito concreto da preventiva ou ilegalidade do flagrante | Arts. 282, 302, 310, 312, 313, 315 e 316 do CPP | Fundamento da decisão confrontado com fato concreto e contemporâneo | Relaxamento, revogação, cautelar diversa ou domiciliar |
+| Resposta à acusação e memoriais penais | Imputação da denúncia e prova da instrução | Justa causa, nulidade, autoria, tipicidade ou dosimetria | Arts. 155, 156, 386, 395, 396-A e 397 do CPP | Prova de juízo contra cada elemento da imputação | Absolvição com o inciso do art. 386, desclassificação ou pena mínima |
+| Execução penal | Guia, data-base, frações e decisão do juízo da execução | Direito ao benefício ou erro de cálculo | LEP vigente na data do fato e lei mais benéfica | Memória de cálculo e requisito subjetivo provado | Concessão do benefício, retificação ou reforma |
+| Embargos de declaração penais | Trecho omisso, contraditório, ambíguo ou obscuro | Vício integrativo | Arts. 382 e 619 do CPP | Relação entre o vício e o ponto pedido | Integração e prequestionamento |
 
 ---
 
@@ -324,6 +329,7 @@ Se o ato formal contiver tese, resistência, pedido controvertido ou risco de in
 | `PIFE` | O campo A deve usar prova, inferência, fundamento e efeito |
 | `TR-01` | Valida tema, fatos, fundamentos, pedidos, palavras-chave e suficiência |
 | `RCD-01` | Reforça conclusão decisória e critério provável do julgador |
+| Biblioteca criminal (`penal:01` a `penal:89`) | Regra R7 de cada módulo penal exige o bloco FIRAC de primeira página e o critério provável do julgador em toda peça penal com tese |
 
 ---
 
